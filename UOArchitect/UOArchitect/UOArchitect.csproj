@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{752CF651-3293-4793-A596-EE38EADEB7C1}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>UOArchitect</RootNamespace>
+    <AssemblyName>UOArchitect</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\bin\x86\Debug</OutputPath>
+    <DefineConstants>DEBUG;</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <Optimize>true</Optimize>
+    <OutputPath>..\bin\x86\Release</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="MultiImageMaker.cs" />
+    <Compile Include="HouseDesigner\HouseDesign.cs" />
+    <Compile Include="Toolbox\UOARToolbox.cs" />
+    <Compile Include="IO\DesignData.cs" />
+    <Compile Include="IO\MultiPatcher.cs" />
+    <Compile Include="IO\HouseDesignData.cs" />
+    <Compile Include="HouseDesigner\TileSet.cs" />
+    <Compile Include="HouseDesigner\HouseComponent.cs" />
+    <Compile Include="Toolbox\TabPanels\DesignsPanel.cs" />
+    <Compile Include="Toolbox\TabPanels\ExtractPanel.cs" />
+    <Compile Include="Toolbox\Controls\DesignTreeView.cs" />
+    <Compile Include="ServerConnection.cs" />
+    <Compile Include="Toolbox\Controls\FilterByZControl.cs" />
+    <Compile Include="Toolbox\Controls\DesignPropertyControl.cs" />
+    <Compile Include="Network\ItemExtracter.cs" />
+    <Compile Include="HouseDesigner\Utility.cs" />
+    <Compile Include="Config.cs" />
+    <Compile Include="IO\ServerListingCol.cs" />
+    <Compile Include="IO\ServerListing.cs" />
+    <Compile Include="Toolbox\AboutTab.cs" />
+    <Compile Include="Toolbox\TabPanels\MovePanel.cs" />
+    <Compile Include="Toolbox\TabPanels\OptionsTab.cs" />
+    <Compile Include="Toolbox\Controls\MoveControlMockup.cs" />
+    <Compile Include="IO\BinaryFileReader.cs" />
+    <Compile Include="IO\BinaryFileWriter.cs" />
+    <Compile Include="CategoryList.cs" />
+    <Compile Include="Forms\LoginDialog.cs" />
+    <Compile Include="IO\UOARBatchDataAdapter.cs" />
+    <Compile Include="IO\MultiTextAdapter.cs" />
+    <Compile Include="IO\UOARDataAdapter.cs" />
+    <Compile Include="HouseDesigner\NewDesigner.cs" />
+    <Compile Include="HouseDesigner\HouseDesigner.cs" />
+    <Compile Include="HouseDesigner\ToolBox.cs" />
+    <Compile Include="IO\BaseDesignAdapter.cs" />
+    <Compile Include="IO\WFItemsAdapter.cs" />
+    <Compile Include="Forms\DesignPreview.cs" />
+    <Compile Include="Forms\BuildDialog.cs" />
+    <Compile Include="Forms\DesignPropertyEditor.cs" />
+    <Compile Include="Network\ItemSelector.cs" />
+    <Compile Include="Forms\MoveItemControl.cs" />
+    <Compile Include="Forms\EditServerListing.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UOArchitectInterfaces\UOArchitectInterfaces.csproj">
+      <Project>{D2FBE22F-8EE3-4565-B5C5-4F1EBC36C57C}</Project>
+      <Name>UOArchitectInterfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\OrbServerSDK\OrbServerSDK.csproj">
+      <Project>{04A0E796-A3C1-4380-A539-4A99C0BF77CD}</Project>
+      <Name>OrbServerSDK</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PictureViewer\PictureViewer.csproj">
+      <Project>{7D9E0CEE-2B6B-4C27-9B00-CAE04EBB5379}</Project>
+      <Name>PictureViewer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Ultima\Ultima.csproj">
+      <Project>{E08CFBE4-E013-44EE-8829-426D05BC083F}</Project>
+      <Name>Ultima</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="PictureViewer\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Toolbox\Controls\MoveControlMockup.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MoveControlMockup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Toolbox\Controls\FilterByZControl.resx" />
+    <EmbeddedResource Include="Toolbox\Controls\DesignPropertyControl.resx" />
+    <EmbeddedResource Include="Toolbox\AboutTab.resx" />
+    <EmbeddedResource Include="Toolbox\UOARToolbox.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>UOARToolbox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\MoveItemControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MoveItemControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Toolbox\Controls\DesignTreeView.resx" />
+    <EmbeddedResource Include="Forms\BuildDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>BuildDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DesignPreview.resx">
+          <SubType>Designer</SubType>
+      <DependentUpon>DesignPreview.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Forms\DesignPropertyEditor.resx" />
+    <EmbeddedResource Include="Forms\EditServerListing.resx" />
+    <EmbeddedResource Include="Forms\LoginDialog.resx" />
+    <EmbeddedResource Include="HouseDesigner\HouseDesigner.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>HouseDesigner.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HouseDesigner\NewDesigner.resx" />
+    <EmbeddedResource Include="HouseDesigner\ToolBox.resx" />
+  </ItemGroup>
+  
+  
+  
+  <ItemGroup>
+    <None Include="Internal\Graphics\scroll.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\toolbox.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_back.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_back_tileset.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_destroy_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_destroy_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_door_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_door_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_dupe_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_dupe_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_eyedrop_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_eyedrop_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_floor_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_floor_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_foliage_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_foliage_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_misc_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_misc_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_stair_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_stair_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_system_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_system_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_tele_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_tele_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_up.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_wall_reg.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\tb_wall_sel.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\cursor_del.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Internal\Graphics\back.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+</Project>

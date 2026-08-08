@@ -1,0 +1,3 @@
+[submodule "ultimasdk"]
+	path = ultimasdk
+	url = https://github.com/msturgill/ultimasdk.git

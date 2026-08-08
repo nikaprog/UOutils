@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{D2FBE22F-8EE3-4565-B5C5-4F1EBC36C57C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>UOArchitectInterfaces</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug</OutputPath>
+    <DefineConstants>DEBUG;</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="ExtractRequestArgs.cs" />
+    <Compile Include="ExtractResponse.cs" />
+    <Compile Include="DataTypes\DesignItemCol.cs" />
+    <Compile Include="DataTypes\DesignItem.cs" />
+    <Compile Include="Responses\BuildResponse.cs" />
+    <Compile Include="RequestArgs\BuildCommandArgs.cs" />
+    <Compile Include="CommandArgs\MoveItemsArgs.cs" />
+    <Compile Include="DataTypes\Rect2D.cs" />
+    <Compile Include="CommandArgs\DeleteCommandArgs.cs" />
+    <Compile Include="RequestArgs\SelectItemsRequestArgs.cs" />
+    <Compile Include="Responses\GetLocationResp.cs" />
+    <Compile Include="DataTypes\Rect2DCol.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OrbServerSDK\OrbServerSDK.csproj">
+      <Project>{04A0E796-A3C1-4380-A539-4A99C0BF77CD}</Project>
+      <Name>OrbServerSDK</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+</Project>

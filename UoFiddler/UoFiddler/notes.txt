@@ -1,0 +1,6 @@
+uop multi format has an extra entry that does not fit the hashes, it seems to be identical to entry 0 (client "bug"?)
+uop multi format has entries that have "A" set to a value and all ID's are 0...
+uop multi format have cliloc entries? (possibly multiple???)
+
+cliloc item references are 1020000+itemID
+ 

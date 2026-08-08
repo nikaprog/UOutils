@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <ProjectType>Local</ProjectType>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E08CFBE4-E013-44EE-8829-426D05BC083F}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ApplicationIcon>
+    </ApplicationIcon>
+    <AssemblyKeyContainerName>
+    </AssemblyKeyContainerName>
+    <AssemblyName>Ultima</AssemblyName>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+    <DefaultClientScript>JScript</DefaultClientScript>
+    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
+    <DefaultTargetSchema>IE50</DefaultTargetSchema>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Ultima</RootNamespace>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+    <StartupObject>
+    </StartupObject>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <OutputPath>bin</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>Latest</LangVersion>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <!-- Reference Include="PresentationCore" / -->
+    <Reference Include="System">
+      <Name>System</Name>
+    </Reference>
+    <Reference Include="System.Data">
+      <Name>System.Data</Name>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Name>System.Drawing</Name>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Buffers">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="mscorlib" />
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AnimationEdit.cs" />
+    <Compile Include="Animations.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Animdata.cs" />
+    <Compile Include="Art.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ASCIIFont.cs" />
+    <Compile Include="AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BinaryExtensions.cs" />
+    <Compile Include="CalibrationInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FileIndex.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Files.cs" />
+    <Compile Include="Gumps.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Helpers\Extensions.cs" />
+    <Compile Include="Hues.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Light.cs" />
+    <Compile Include="LocationPointer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Map.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MultiMap.cs" />
+    <Compile Include="Multis.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="NativeMethods.cs" />
+    <Compile Include="RadarCol.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="SkillGroups.cs" />
+    <Compile Include="Skills.cs" />
+    <Compile Include="Sound.cs" />
+    <Compile Include="SpeechList.cs" />
+    <Compile Include="StringEntry.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StringList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Textures.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TileData.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TileList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TileMatrix.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="TileMatrixPatch.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnicodeFont.cs" />
+    <Compile Include="Verdata.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="WaveFormat.cs" />
+    <Compile Include="WaveFormatException.cs" />
+    <Compile Include="Converter.cs" />
+        <Compile Include="SystemInfo.cs" />
+        <Compile Include="BitmapHash.cs" />
+        <Compile Include="HueHelper.cs" />
+        <Compile Include="ZlibNative.cs" />
+        <Compile Include="AnimInfo.cs" />
+        <Compile Include="BodyConv.cs" />
+        <Compile Include="BodyInfo.cs" />
+        <Compile Include="AnimAction.cs" />
+        <Compile Include="Frames.cs" />
+        <Compile Include="Frame.cs" />
+        <Compile Include="GenRegex\Regex.cs" />
+        <Compile Include="UOPFile.cs" />
+        <Compile Include="Palette\Palette.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Quantizers\IColorQuantizer.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Quantizers\DistinctSelection\DistinctSelectionQuantizer.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\PathProviders\IPathProvider.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\ImageBuffer.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Quantizers\DistinctSelection\DistinctColorInfo.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Quantizers\BaseColorCacheQuantizer.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\ColorCaches\IColorCache.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\FastRandom.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Quantizers\BaseColorQuantizer.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\ColorCaches\Octree\OctreeColorCache.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Extensions\Extend.IEnumerable.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixel.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Extensions\Extend.PixelFormat.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Extensions\Extend.Image.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Guard.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Ditherers\IColorDitherer.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\QuantizationHelper.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\ColorModelHelper.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\PathProviders\StandardPathProvider.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\ColorCaches\Common\ColorModel.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\IIndexedPixel.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\INonIndexedPixel.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\Indexed\PixelData1Indexed.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\Indexed\PixelData4Indexed.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\Indexed\PixelData8Indexed.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataArgb1555.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataArgb64.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataArgb8888.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataGray16.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataRgb48.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataRgb555.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataRgb565.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataRgb888.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\Helpers\Pixels\NonIndexed\PixelDataRgb8888.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\ColorCaches\BaseColorCache.cs" />
+        <Compile Include="Palette\SimplePaletteQuantizer\ColorCaches\Octree\OctreeCacheNode.cs" />
+        <Compile Include="UOOFile.cs" />
+        <Compile Include="AnimationSequence.cs" />
+        <Compile Include="BwtDecompress.cs" />
+        <Compile Include="Profile.cs" />
+        <Compile Include="Helpers\MoveToFront.cs" />
+  </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Palette\ColorCaches\Common\" />
+      <Folder Include="Palette\ColorCaches\Octree\" />
+      <Folder Include="Palette\DistinctSelection\" />
+      <Folder Include="Palette\Ditherers\" />
+      <Folder Include="Palette\Helpers\Pixels\Indexed\" />
+      <Folder Include="Palette\Helpers\Pixels\NonIndexed\" />
+      <Folder Include="Palette\PathProviders\" />
+    </ItemGroup>
+    <ItemGroup>
+      <None Include="packages.config" />
+    </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+
+
+</Project>
