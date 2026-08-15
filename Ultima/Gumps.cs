@@ -418,12 +418,17 @@ namespace Ultima
         FileStream fsidx = new FileStream(idx, FileMode.Create, FileAccess.Write, FileShare.Write),
                               fsmul = new FileStream(mul, FileMode.Create, FileAccess.Write, FileShare.Write)) {
         using (BinaryWriter binidx = new BinaryWriter(fsidx), binmul = new BinaryWriter(fsmul)) {
-          for (int index = 0; index < m_Cache.Count; index++) {
-            if (m_Cache[index] == null) {
-              m_Cache[index] = GetGump(index);
+          for (int index = 0; index < 65536; index++) {
+            Bitmap bmp = null;
+            if (!m_Cache.ContainsKey(index)) {           
+               bmp = GetGump(index);
+               if (bmp != null) {
+                 m_Cache[index] = bmp;
+               }               
+            } else {
+              bmp = m_Cache[index];
             }
-
-            Bitmap bmp = m_Cache[index];
+            
             if ((bmp == null) || (m_Removed.Contains(index))) {
               binidx.Write(-1); // lookup
               binidx.Write(-1); // length
