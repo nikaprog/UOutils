@@ -129,7 +129,7 @@ namespace SimplePaletteQuantizer.Quantizers.DistinctSelection
                     ToList();
 
                 // workaround for backgrounds, the most prevalent color
-                DistinctColorInfo background = colorInfoList.MaxBy(info => info.Count);
+                DistinctColorInfo background = colorInfoList.OrderByDescending(info => info.Count).FirstOrDefault();
                 colorInfoList.Remove(background);
                 colorCount--;
 
