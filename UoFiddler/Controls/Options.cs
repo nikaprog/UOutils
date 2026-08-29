@@ -66,6 +66,7 @@ namespace FiddlerControls
             {"Anim uop4", false},
             {"Anim uop5", false},
             {"Anim uop6", false},
+            {"Anim mobtypes", false},
 
 {"Art", false},
             {"ASCIIFont", false},

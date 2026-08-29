@@ -147,6 +147,9 @@ namespace FiddlerControls {
       }
 
     }
+    public static void ChangedBody() {
+      Options.ChangedUltimaClass["mobtypes.txt/body.def/bodyconv.def"] = true;
+    }
 
 
 
@@ -545,6 +548,7 @@ namespace FiddlerControls {
       if (SetInfoUpdate) return;
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
+      ChangedBody();
       ai.body = null;
       SetInfo();
     }
@@ -553,7 +557,10 @@ namespace FiddlerControls {
       if (SetInfoUpdate) return;
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
-      if (ai.body == null) { ai.body = new Body(); }
+      if (ai.body == null) { 
+        ai.body = new Body(); 
+        ChangedBody();
+      }
 
       if (BodyRef.Text == string.Join(",", ai.body.alias)) return;
       Regex r = new Regex(@"\s*(\d+)(\s*,\s*(\d+)?)*\s*");
@@ -585,8 +592,12 @@ namespace FiddlerControls {
       if (SetInfoUpdate) return;
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
-      if (ai.body == null) { ai.body = new Body(); }
+      if (ai.body == null) { 
+        ai.body = new Body(); 
+      ChangedBody();
+      }
       if (BodyRef.Text == ai.body.hue.ToString()) return;
+      ChangedBody();
       if (Decode(BodyHue.Text, out int val)){
         ai.body.hue = val; SetInfo();
         BodyHue.ForeColor = Color.Black;
@@ -599,6 +610,7 @@ namespace FiddlerControls {
       if (SetInfoUpdate) return;
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
+      ChangedBody();
       ai.bodyConv = null;
       SetInfo();
     }
@@ -609,8 +621,12 @@ namespace FiddlerControls {
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (BodyConvIdx2.Text == "" && ai.bodyConv == null) return;
-      if (ai.bodyConv == null) { ai.bodyConv = new BodyConv(); }
+      if (ai.bodyConv == null) {        
+        ai.bodyConv = new BodyConv(); 
+        ChangedBody();
+      }
       if (Decode(BodyConvIdx2.Text, out int val)) {
+        if (ai.bodyConv.anim2 != val) ChangedBody();
         ai.bodyConv.anim2 = val;
         SetInfo();
         BodyConvIdx2.ForeColor = Color.Black;
@@ -623,8 +639,12 @@ namespace FiddlerControls {
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (BodyConvIdx3.Text == "" && ai.bodyConv == null) return;
-      if (ai.bodyConv == null) { ai.bodyConv = new BodyConv(); }
+      if (ai.bodyConv == null) { 
+        ai.bodyConv = new BodyConv(); 
+        ChangedBody();
+      }
       if (Decode(BodyConvIdx3.Text, out int val)) {
+        if (ai.bodyConv.anim3 != val) ChangedBody();
         ai.bodyConv.anim3 = val;
         SetInfo();
         BodyConvIdx3.ForeColor = Color.Black;
@@ -637,8 +657,13 @@ namespace FiddlerControls {
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (BodyConvIdx4.Text == "" && ai.bodyConv == null) return;
-      if (ai.bodyConv == null) { ai.bodyConv = new BodyConv(); }
-      if (Decode(BodyConvIdx4.Text, out int val)) {ai.bodyConv.anim4 = val;
+      if (ai.bodyConv == null) { 
+        ai.bodyConv = new BodyConv(); 
+        ChangedBody();
+      }
+      if (Decode(BodyConvIdx4.Text, out int val)) {
+        if (ai.bodyConv.anim4 != val) ChangedBody();
+        ai.bodyConv.anim4 = val;
       SetInfo();
         BodyConvIdx4.ForeColor = Color.Black;
     } else {
@@ -650,8 +675,13 @@ namespace FiddlerControls {
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (BodyConvIdx5.Text == "" && ai.bodyConv == null) return;
-      if (ai.bodyConv == null) { ai.bodyConv = new BodyConv(); }
-      if (Decode(BodyConvIdx4.Text, out int val)) {ai.bodyConv.anim5 = val;
+      if (ai.bodyConv == null) { 
+        ai.bodyConv = new BodyConv(); 
+        ChangedBody();
+      }
+      if (Decode(BodyConvIdx5.Text, out int val)) {
+        if (ai.bodyConv.anim5 != val) ChangedBody();
+        ai.bodyConv.anim5 = val;
       SetInfo();
         BodyConvIdx5.ForeColor = Color.Black;
     } else {
@@ -663,8 +693,12 @@ namespace FiddlerControls {
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (BodyConvIdx6.Text == "" && ai.bodyConv == null) return;
-      if (ai.bodyConv == null) { ai.bodyConv = new BodyConv(); }
+      if (ai.bodyConv == null) { 
+        ai.bodyConv = new BodyConv(); 
+        ChangedBody();
+      }
       if (Decode(BodyConvIdx6.Text, out int val)) {
+        if (ai.bodyConv.anim6 != val) ChangedBody();
         ai.bodyConv.anim6 = val;
         SetInfo();
         BodyConvIdx6.ForeColor = Color.Black;
@@ -681,6 +715,7 @@ namespace FiddlerControls {
       if (ai == null) return;
       if (BodyConvCmnt.Text == "" && ai.bodyConv == null) return;
       if (ai.bodyConv == null) { ai.bodyConv = new BodyConv(); }
+      if (ai.bodyConv.comment != BodyConvCmnt.Text) ChangedBody();
       ai.bodyConv.comment = BodyConvCmnt.Text;
       SetInfo();
       TreeNode node = TreeViewMobs.SelectedNode;
@@ -689,13 +724,19 @@ namespace FiddlerControls {
     }
     //--
     private void MobTypeTypeChanged(object sender, EventArgs e) {
+      
       if (SetInfoUpdate) return;
       AnimInfo ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (ai.mobTypes == null && MobTypeType.Text == MobTypes.MobType.UNKNOWN.ToString()) return;
-      if (ai.mobTypes == null) ai.mobTypes = new MobTypes();
+      if (ai.mobTypes == null) { 
+        ai.mobTypes = new MobTypes();
+        ChangedBody();
+      }
       ai.Load();
+      var org=ai.mobTypes.type;
       Enum.TryParse(MobTypeType.Text, out ai.mobTypes.type);
+      if (org != ai.mobTypes.type) ChangedBody();
       SetInfo();
       TreeNode node = TreeViewMobs.SelectedNode;
       if (node is ActionTreeNode) node = node.Parent;
@@ -712,7 +753,11 @@ namespace FiddlerControls {
       uint val = 0;
       for (int i=0;i<32;i++) if (MobTypeFlagChk[i].Checked) val |= 1u << i;
       if (val == 0 && ai.mobTypes.flags == 0) return;
-      if (ai.mobTypes == null) ai.mobTypes = new MobTypes();
+      if (ai.mobTypes == null) { 
+        ai.mobTypes = new MobTypes();
+        ChangedBody();
+      }
+      if (ai.mobTypes.flags != (Ultima.MobTypes.MobTypeFlags)val)       ChangedBody();
       ai.mobTypes.flags = (Ultima.MobTypes.MobTypeFlags)val;
       MobTypeFlagTxt.Text = ai.mobTypes.flags.ToString();
       SetInfo();
@@ -723,7 +768,8 @@ namespace FiddlerControls {
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (MobTypeCmnt.Text == "" && ai.mobTypes == null) return;
-      if (ai.mobTypes == null) { ai.mobTypes = new MobTypes(); }
+      if (ai.mobTypes == null) { ai.mobTypes = new MobTypes(); ChangedBody();}
+      if (ai.mobTypes.comment != MobTypeCmnt.Text) ChangedBody();
       ai.mobTypes.comment = MobTypeCmnt.Text;
       SetInfo();
       TreeNode node = TreeViewMobs.SelectedNode;
@@ -737,8 +783,9 @@ namespace FiddlerControls {
       var ai = Animations.GetAnimInfo(CurrentSelect);
       if (ai == null) return;
       if (MobTypeXtra.Text == "" && ai.mobTypes == null) return;
-      if (ai.mobTypes == null) { ai.mobTypes = new MobTypes(); }
+      if (ai.mobTypes == null) { ai.mobTypes = new MobTypes(); ChangedBody();}
       if (MobTypeXtra.Text=="") { 
+        ChangedBody();
         ai.mobTypes.hasXtra = false;
         SetInfo();
         MobTypeXtra.ForeColor = Color.Black;
@@ -746,6 +793,7 @@ namespace FiddlerControls {
         }
 
       if (uint.TryParse(MobTypeXtra.Text, NumberStyles.HexNumber, CultureInfo.CurrentCulture, out uint val)) {
+        if (val != ai.mobTypes.xtra) ChangedBody();
         ai.mobTypes.xtra = val;
         ai.mobTypes.hasXtra = true;
         SetInfo();
@@ -1684,6 +1732,7 @@ namespace FiddlerControls {
         worker.ReportProgress(1);
         l = DateTime.Now;
         Console.WriteLine("save mobtypes {0}", l - k);
+        Options.ChangedUltimaClass["mobtypes.txt/body.def/bodyconv.def"]= false;
         k = l;
         BodyInfo.SaveAnimationSequence(str);
         worker.ReportProgress(1);
