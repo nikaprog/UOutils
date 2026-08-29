@@ -1,7 +1,4 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
-
-name: .NET
+name: Build with Mono
 
 on:
   push:
@@ -12,23 +9,39 @@ on:
 jobs:
   build:
 
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
     
-    - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v2    
-#    - name: Setup .NET
-#      uses: actions/setup-dotnet@v4
-#      with:
-#        dotnet-version: 8.0.x
-#    - name: Restore dependencies
-#      run: dotnet restore
+    - name: Install Mono and virtual display
+      run: sudo apt-get update && sudo apt-get install --no-install-recommends -y mono-complete xvfb
+
     - name: Build fiddler
-      run: msbuild UoFiddler.sln
+      run: msbuild UoFiddler.sln /t:Build /p:Configuration=Debug '/p:Platform=Any CPU' /v:minimal
+
     - name: Build architect
-      run: msbuild UOArchitect.sln
+      run: msbuild UOArchitect.sln /t:Build /p:Configuration=Debug '/p:Platform=Any CPU' /v:minimal
+
     - name: Build region editor
-      run: msbuild RegionEditor.sln
+      run: msbuild RegionEditor.sln /t:Build /p:Configuration=Debug '/p:Platform=Any CPU' /v:minimal
+
+    - name: Smoke test Region Editor under Xvfb
+      shell: bash
+      run: |
+        set +e
+        xvfb-run -a timeout --signal=TERM 10s mono 'Region-Editor/bin/Debug/Region Editor.exe'
+        status=$?
+        if [[ $status -ne 124 ]]; then
+          exit $status
+        fi
+
+    - name: Upload Mono build output
+      uses: actions/upload-artifact@v4
+      with:
+        name: mono-debug-build
+        path: |
+          UoFiddler/bin/Debug
+          UOArchitect/bin/Debug
+          Region-Editor/bin/Debug
