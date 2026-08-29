@@ -30,6 +30,7 @@ namespace Ultima {
       var ff = Path.GetFileName(file);
 
       for (int aa = 0; aa < args.Length - 1; aa++) if (args[aa] == "-export" && args[aa + 1] == ff) return true;
+      Console.WriteLine("no export {0}", ff);
       return false;
     }
   public Stream SeekRaw(int index, out int length, out byte[] header, out bool patched) {
